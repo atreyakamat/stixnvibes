@@ -1,6 +1,7 @@
-// Pop-up stalls we have confirmed. Add a row here and redeploy; past dates
-// drop off the list on the next build. Leave empty until a stall is booked:
-// an empty list shows the "always up for a pop-up" invite instead.
+// Stalls are entered once, in the shop: shop.stixnvibes.com/admin → Stalls
+// (tick "public"). The Find us section reads them live from the shop's
+// /api/stalls. This list is only the fallback for when the shop can't be
+// reached; leave it empty unless you need that.
 export type PopUp = {
   date: string; // ISO date, e.g. "2026-11-08"
   name: string;

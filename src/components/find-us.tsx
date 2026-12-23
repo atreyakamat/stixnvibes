@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { site } from "@/content/site";
 import { popUps } from "@/content/popups";
-
-const fmt = new Intl.DateTimeFormat("en-IN", { weekday: "short", day: "numeric", month: "short" });
+import { LiveStalls } from "@/components/live-stalls";
 
 export function FindUs() {
   const today = new Date().toISOString().slice(0, 10);
@@ -30,23 +29,10 @@ export function FindUs() {
       </div>
 
       <div className="lg:col-span-7">
-        {upcoming.length > 0 ? (
-          <ul className="divide-y divide-line border-y border-line">
-            {upcoming.map((p) => (
-              <li key={p.date + p.name} className="grid grid-cols-[7rem_1fr] gap-4 py-5 md:grid-cols-[9rem_1fr]">
-                <time dateTime={p.date} className="display text-3xl text-lemon md:text-4xl">
-                  {fmt.format(new Date(p.date))}
-                </time>
-                <div>
-                  <p className="text-xl font-semibold">{p.name}</p>
-                  <p className="text-paper/70">{p.place}</p>
-                  {p.note && <p className="mt-1 text-sm text-mute">{p.note}</p>}
-                </div>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <div className="ice rounded-[1.5rem] p-8 md:p-10">
+        <LiveStalls
+          initial={upcoming}
+          empty={
+            <div className="ice rounded-[1.5rem] p-8 md:p-10">
             <p className="label text-lemon">Next stall</p>
             <p className="display mt-4 text-5xl md:text-6xl">Always up for a pop-up.</p>
             <p className="mt-4 max-w-md text-paper/70">
@@ -62,7 +48,8 @@ export function FindUs() {
               </a>
             </div>
           </div>
-        )}
+          }
+        />
       </div>
     </div>
   );
